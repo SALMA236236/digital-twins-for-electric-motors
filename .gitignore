@@ -1,0 +1,6 @@
+﻿__pycache__/
+*.pyc
+.venv/
+.env
+data/test_profiles.csv
+data/measures_v2.csv

@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+joblib
+tensorflow   # optionnel : seulement pour charger les modèles .keras

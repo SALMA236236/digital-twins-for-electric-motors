@@ -1,0 +1,41 @@
+{
+  "dataset": "NASA IMS Bearing Dataset (Kaggle : vinayak123tyagi/bearing-dataset), 3 essais run-to-failure",
+  "labels": "aucun label par fichier ; seules les pannes de fin d'essai sont documentées (readme). label construit par nous : 1 = roulement défaillant après l'apparition physique du défaut (analyse d'enveloppe BPFO/BPFI/BSF) ; 0 = période test_sain (30-45 % de l'essai, tous roulements) ; vide = non évalué (train, validation, zone incertaine avant le défaut, roulements voisins après le défaut car la vibration se propage par l'arbre)",
+  "pannes": [
+    {
+      "essai": "2",
+      "roulement": "1",
+      "défaut": "bpfo",
+      "apparition": "2004-02-16 05:22:39"
+    },
+    {
+      "essai": "3",
+      "roulement": "3",
+      "défaut": "bpfo",
+      "apparition": "2004-04-16 10:42:55"
+    },
+    {
+      "essai": "1",
+      "roulement": "3",
+      "défaut": "bpfi",
+      "apparition": "2003-11-24 04:01:24"
+    },
+    {
+      "essai": "1",
+      "roulement": "4",
+      "défaut": "bsf",
+      "apparition": "2003-11-21 12:48:36"
+    }
+  ],
+  "fenetre_seq": 16,
+  "persistance": 6,
+  "features": "9 par roulement (RMS, kurtosis, skew, crest, p2p, 4 log-énergies de bande), filtre 500-9000 Hz",
+  "score_ae": "log de l'erreur de reconstruction unilatérale du LSTM-AE, normalisée : (s - moy_val)/std_val/k ; 1 = seuil",
+  "score_if": "log(-score_samples) de l'Isolation Forest (par roulement), même normalisation ; 1 = seuil",
+  "seuils": "moyenne + k*écart-type des scores log sur la période de validation saine (20-30 % de l'essai) ; k choisi sur l'essai 2 : LSTM-AE k=3.5, IF k=4.5 ; alarme si score > 1 pendant `persistance` séquences",
+  "fichiers_scores": [
+    "bearing_scores_test1.csv",
+    "bearing_scores_test2.csv",
+    "bearing_scores_test3.csv"
+  ]
+}

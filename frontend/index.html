@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jumeau numérique du moteur</title>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="vendor/plotly.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="motor3d.js?v=3"></script>
+</head>
+<body>
+<aside class="side">
+  <div class="brand">⚙️ Jumeau numérique<small>Moteur électrique</small></div>
+  <nav id="nav">
+    <a href="#/home" data-p="home">🏠 Accueil</a>
+    <a href="#/thermal" data-p="thermal">🌡️ Prédiction thermique</a>
+    <a href="#/anomalies" data-p="anomalies">⚠️ Détection des anomalies</a>
+    <a href="#/viz3d" data-p="viz3d">🧊 Visualisation 3D</a>
+    <a href="#/history" data-p="history">🕒 Historique et simulation</a>
+  </nav>
+  <div class="ctrl">
+    <label id="lblProfile">Profil rejoué<select id="profile"></select></label>
+    <label>Scénario roulements<select id="scenario"></select></label>
+    <label>Instant du rejeu <output id="posOut"></output>
+      <input type="range" id="pos"></label>
+    <button id="play">▶ Rejeu automatique</button>
+    <p class="muted" id="source"></p>
+  </div>
+</aside>
+<main id="view"></main>
+<script src="app.js?v=6"></script>
+</body>
+</html>

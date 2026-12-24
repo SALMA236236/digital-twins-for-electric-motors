@@ -1,0 +1,24 @@
+{
+    "feature_cols": [
+        "u_q",
+        "coolant",
+        "stator_winding",
+        "u_d",
+        "stator_tooth",
+        "motor_speed",
+        "i_d",
+        "i_q",
+        "pm",
+        "stator_yoke",
+        "ambient",
+        "torque"
+    ],
+    "target_cols": [
+        "pm",
+        "stator_winding",
+        "stator_tooth",
+        "stator_yoke"
+    ],
+    "LOOKBACK": 60,
+    "HORIZON": 10
+}
